@@ -67,6 +67,31 @@ Put the local anon key printed by `supabase start` (or `npm run supabase -- stat
 
 **Free-plan operations (D-22, D-23):** a daily keep-alive stops the free Supabase project from pausing, and the owner should export enquiries to CSV periodically as a backup. Both are set up and documented in later phases.
 
+## Pages
+
+All routes are prefixed with a language code (`/en` or `/sw`). Unknown prefixes redirect to English.
+
+| Route | Page |
+|---|---|
+| `/:lang` | Home — hero, start-a-quote sheet, fleet strip, "What we carry", "How a quote works" |
+| `/:lang/services` | Services — construction, timber, agriculture, closed-box, general cargo |
+| `/:lang/fleet` | Fleet — Mitsubishi Fuso FH and Isuzu FRR 33 with spec tables |
+| `/:lang/routes` | Routes — long-haul routes and area groups |
+| `/:lang/about` | About — company story, commitments, company details |
+| `/:lang/contact` | Contact — call, WhatsApp, email, yard address |
+| `/:lang/quote` | Quote — placeholder (form and calendar coming in Phase 3) |
+| `*` | 404 — "We can't find that page" |
+
+Swahili pages currently show English fallback text until translations are supplied (D-29).
+
 ## Project status
 
-Phase 1 (scaffold and quality baseline) — see `docs/ROADMAP_AND_GATES.md`.
+| Phase | Status |
+|---|---|
+| 0 — Discovery | Done |
+| 1 — Scaffold | Done |
+| 2 — Design system and pages | **Done** — 90 tests passing, 0 a11y violations, merged to `main` |
+| 3 — Quote form and calendar | Pending — awaiting approval |
+| 4 — SEO, deploy, handover | Pending |
+
+See `docs/ROADMAP_AND_GATES.md` for gate criteria and `docs/evidence/phase-2-checks.md` for Phase 2 test evidence.
