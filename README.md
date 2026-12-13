@@ -1,4 +1,4 @@
-# Kim's & Cargo's Logistics — Website
+# Kims Cargo & Logistics — Website
 
 Corporate website with a quote enquiry form and preferred date/time request, built by TECHBIGGIEY (project ref TBG-KCLC-001).
 
@@ -35,6 +35,19 @@ npm run dev                    # http://localhost:5173
 
 Put the local anon key printed by `supabase start` (or `npm run supabase -- status`) into `.env.local`. Local Supabase Studio is at http://127.0.0.1:54323. Stop the stack with `npm run supabase -- stop`.
 
+### Quote form locally (Phase 3)
+
+```bash
+npm run supabase -- migration up --local     # creates quote_requests (safe on an existing local DB)
+npm run supabase -- functions serve --env-file supabase/functions/.env
+```
+
+- Without a Gmail App Password, send email to the local test inbox (http://127.0.0.1:54324) using the commented "Local testing" block in `supabase/functions/.env.example`. Inside Docker, nodemailer could not resolve the inbox's container name (`EDNS`), so use its IP: `docker inspect supabase_inbucket_kims-cargo --format '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}'`.
+- `ALLOWED_ORIGINS` must list the exact dev-server address (for example `http://localhost:5173`), or the function refuses the request.
+- The Turnstile test keys in the example files always pass. Production needs real keys from the Cloudflare dashboard.
+- `npm run e2e:quote` runs the server-side checks (validation, spam controls, rate limit, duplicates, email) against the local stack. See the header of `scripts/e2e-quote.mjs`.
+- Enquiries are in the `quote_requests` table (Studio → Table Editor). The request number is the row `id`.
+
 ## Scripts
 
 | Command | What it does |
@@ -45,6 +58,7 @@ Put the local anon key printed by `supabase start` (or `npm run supabase -- stat
 | `npm run test` | Vitest (jsdom + Testing Library) |
 | `npm run build` | Typecheck + production build to `dist/` |
 | `npm run check` | All of the above, in order — run before every commit |
+| `npm run e2e:quote` | End-to-end checks of `submit-quote` against the local Supabase stack |
 
 ## Environment variables and secrets
 
@@ -58,11 +72,11 @@ Put the local anon key printed by `supabase start` (or `npm run supabase -- stat
 1. Create the project in the Supabase dashboard; disable public sign-ups (Authentication settings).
 2. `npm run supabase -- link --project-ref <ref>`
 3. `npm run supabase -- db push` (migrations), `npm run supabase -- functions deploy submit-quote`
-4. `npm run supabase -- secrets set --env-file <path-to-production-secrets>`
+4. `npm run supabase -- secrets set --env-file <path-to-production-secrets>`, with `ALLOWED_ORIGINS` set to the production and preview site addresses
 
 **Vercel (founder-owned, Hobby plan — see accepted risk D-15):**
 1. Import the git repository; framework preset **Vite**, build `npm run build`, output `dist`.
-2. Set `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_TURNSTILE_SITE_KEY` for Production and Preview.
+2. Set `VITE_SUPABASE_URL` and `VITE_TURNSTILE_SITE_KEY` for Production and Preview. (`VITE_SUPABASE_ANON_KEY` is not used by the quote form: `submit-quote` has `verify_jwt = false`.)
 3. Enable Web Analytics.
 
 **Free-plan operations (D-22, D-23):** a daily keep-alive stops the free Supabase project from pausing, and the owner should export enquiries to CSV periodically as a backup. Both are set up and documented in later phases.
@@ -79,7 +93,7 @@ All routes are prefixed with a language code (`/en` or `/sw`). Unknown prefixes 
 | `/:lang/routes` | Routes — long-haul routes and area groups |
 | `/:lang/about` | About — company story, commitments, company details |
 | `/:lang/contact` | Contact — call, WhatsApp, email, yard address |
-| `/:lang/quote` | Quote — placeholder (form and calendar coming in Phase 3) |
+| `/:lang/quote` | Quote — enquiry form with preferred day (tomorrow to +90 days) and time window; a request, not a booking |
 | `*` | 404 — "We can't find that page" |
 
 Swahili pages currently show English fallback text until translations are supplied (D-29).
@@ -91,7 +105,7 @@ Swahili pages currently show English fallback text until translations are suppli
 | 0 — Discovery | Done |
 | 1 — Scaffold | Done |
 | 2 — Design system and pages | **Done** — 90 tests passing, 0 a11y violations, merged to `main` |
-| 3 — Quote form and calendar | Pending — awaiting approval |
+| 3 — Quote form and calendar | **Done** — Gate 3 approved 13 Dec 2026 (D-38); 150 tests passing, 12/12 local end-to-end checks; real Gmail delivery and production Turnstile still to verify before launch |
 | 4 — SEO, deploy, handover | Pending |
 
-See `docs/ROADMAP_AND_GATES.md` for gate criteria and `docs/evidence/phase-2-checks.md` for Phase 2 test evidence.
+See `docs/ROADMAP_AND_GATES.md` for gate criteria, and `docs/evidence/phase-2-checks.md` and `docs/evidence/phase-3-checks.md` for test evidence.
