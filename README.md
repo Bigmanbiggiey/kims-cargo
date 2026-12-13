@@ -105,7 +105,7 @@ Swahili pages currently show English fallback text until translations are suppli
 | 0 — Discovery | Done |
 | 1 — Scaffold | Done |
 | 2 — Design system and pages | **Done** — 90 tests passing, 0 a11y violations, merged to `main` |
-| 3 — Quote form and calendar | **Built, awaiting Gate 3** — 150 tests passing, 12/12 local end-to-end checks; real Gmail delivery and production Turnstile not yet verified |
+| 3 — Quote form and calendar | **Done** — Gate 3 approved 13 Dec 2026 (D-38); 150 tests passing, 12/12 local end-to-end checks; real Gmail delivery and production Turnstile still to verify before launch |
 | 4 — SEO, deploy, handover | Pending |
 
 See `docs/ROADMAP_AND_GATES.md` for gate criteria, and `docs/evidence/phase-2-checks.md` and `docs/evidence/phase-3-checks.md` for test evidence.
