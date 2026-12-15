@@ -1,4 +1,4 @@
-import { usePageTitle } from '../components/layout/Layout'
+import { usePageMeta } from '../seo/usePageMeta'
 import { PageHead } from '../components/layout/PageHead'
 import { ButtonLink } from '../components/ui/Button'
 import { type AreaGroup, site } from '../content/site'
@@ -36,7 +36,7 @@ function RoadStrip({ stops, label }: { stops: readonly string[]; label: string }
 export function RoutesPage() {
   const t = useT()
   const locale = useLocale()
-  usePageTitle(t('routes.title'))
+  usePageMeta('routes')
 
   return (
     <>

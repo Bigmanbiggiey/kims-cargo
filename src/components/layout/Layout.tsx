@@ -2,13 +2,14 @@
 import { useEffect, useRef } from 'react'
 import { Outlet, useLocation } from 'react-router'
 import { useT } from '../../i18n/locale'
+import { formatTitle } from '../../seo/pages'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 
-/** Sets the browser tab title for the current page. */
+/** Sets the browser tab title for a page outside the page table (the not-found page). */
 export function usePageTitle(title: string) {
   useEffect(() => {
-    document.title = `${title} | Kims Cargo & Logistics`
+    document.title = formatTitle(title)
   }, [title])
 }
 

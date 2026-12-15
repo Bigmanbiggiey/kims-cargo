@@ -1,5 +1,5 @@
+import { usePageMeta } from '../seo/usePageMeta'
 import type { ReactNode } from 'react'
-import { usePageTitle } from '../components/layout/Layout'
 import { PageHead } from '../components/layout/PageHead'
 import { Pending } from '../components/ui/Pending'
 import { site } from '../content/site'
@@ -18,7 +18,7 @@ function Detail({ label, children, first = false }: { label: string; children: R
 
 export function AboutPage() {
   const t = useT()
-  usePageTitle(t('about.title'))
+  usePageMeta('about')
 
   return (
     <>

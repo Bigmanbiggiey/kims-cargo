@@ -33,6 +33,11 @@ function lookup(dict: unknown, key: string): string | undefined {
   return typeof node === 'string' && node !== '' ? node : undefined
 }
 
+/** Text for a key in a language, falling back to English. Pure, so the build-time prerender can use it. */
+export function translate(locale: Locale, key: MessageKey): string {
+  return lookup(dictionaries[locale], key) ?? lookup(dictionaries.en, key) ?? key
+}
+
 const LocaleContext = createContext<Locale>('en')
 
 export function LocaleProvider({ locale, children }: { locale: Locale; children: ReactNode }) {
@@ -53,7 +58,7 @@ export function useT(): (key: MessageKey) => string {
         warned.add(`${locale}:${key}`)
         console.warn(`[i18n] missing ${locale} text for "${key}", using English`)
       }
-      return lookup(dictionaries.en, key) ?? key
+      return translate('en', key)
     },
     [locale],
   )

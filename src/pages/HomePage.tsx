@@ -1,9 +1,9 @@
+import { usePageMeta } from '../seo/usePageMeta'
 import { type FormEvent, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { ChevronBand } from '../components/brand/ChevronBand'
 import { Logo } from '../components/brand/Logo'
 import { RoadScene } from '../components/brand/RoadScene'
-import { usePageTitle } from '../components/layout/Layout'
 import { ButtonLink } from '../components/ui/Button'
 import { GlassSheet } from '../components/ui/GlassSheet'
 import { site } from '../content/site'
@@ -33,7 +33,7 @@ export function HomePage() {
   const t = useT()
   const locale = useLocale()
   const navigate = useNavigate()
-  usePageTitle(t('home.title'))
+  usePageMeta('home')
   const [range] = useState(() => dateRange(new Date()))
 
   // Carry what was typed to the quote form, which picks it up from the URL.

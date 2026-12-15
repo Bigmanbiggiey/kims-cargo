@@ -1,4 +1,4 @@
-import { usePageTitle } from '../components/layout/Layout'
+import { usePageMeta } from '../seo/usePageMeta'
 import { PageHead } from '../components/layout/PageHead'
 import { ButtonLink } from '../components/ui/Button'
 import { Pending } from '../components/ui/Pending'
@@ -8,7 +8,7 @@ import { mapsHref, telHref, waHref } from '../lib/links'
 
 export function ContactPage() {
   const t = useT()
-  usePageTitle(t('contact.title'))
+  usePageMeta('contact')
   const maps = mapsHref(site.pending.yardAddress)
 
   return (
