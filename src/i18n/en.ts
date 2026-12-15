@@ -209,6 +209,7 @@ export const en = {
     securityCheck: 'Security check',
     privacy:
       'We keep your request so we can follow it up and never share it. Ask us any time and we will delete it.',
+    privacyLink: 'Read our privacy notice',
     errorSummary: 'Please fix the following:',
     tooLong: 'This is too long. Please shorten it.',
     errors: {
@@ -247,6 +248,49 @@ export const en = {
     waDropoff: 'Drop-off',
     waLoad: 'Load',
     waDay: 'Preferred day',
+  },
+  privacy: {
+    title: 'Privacy notice',
+    intro: 'What happens to the details you send us with a quote request.',
+    draft:
+      'Draft wording, awaiting approval by Kims Cargo & Logistics. It is not yet the final notice.',
+    whoTitle: 'Who we are',
+    whoText:
+      'Kims Cargo & Logistics runs this website and decides how the details you send are used. You can reach us on the phone numbers and email address below.',
+    collectTitle: 'What we collect',
+    collectText:
+      'When you request a quote we ask for your name, phone number, pickup and drop-off places, type of load, preferred day and preferred time. You can also choose to give your email address, what the load is, its weight or size, and any notes.',
+    collectTechnical:
+      'To stop spam and repeated requests, we keep a scrambled code made from your internet (IP) address. We cannot turn it back into the address, and we do not keep the address itself.',
+    whyTitle: 'Why we use it',
+    whyText:
+      'Only to answer your request: to call you, give you a price, agree a day and carry the load. We do not use it for advertising and we do not sell it.',
+    whoElseTitle: 'Services that handle it for us',
+    whoElseText:
+      'Your request is saved in a secure database run by Supabase, and a copy is emailed to our Gmail inbox. Cloudflare Turnstile checks that the form is sent by a person. Vercel hosts this website and counts visits without cookies. These companies may store data outside Kenya.',
+    keepTitle: 'How long we keep it',
+    keepText:
+      'We keep your request so we can follow up and refer back to past jobs, until you ask us to delete it.',
+    rightsTitle: 'Your rights',
+    rightsText:
+      "Under Kenya's Data Protection Act, 2019, you can ask to see the details we hold about you, ask us to correct or delete them, or object to how we use them. Call, WhatsApp or email us and we will deal with your request.",
+    contactTitle: 'Contact us',
+    updated: 'Last updated',
+    updatedDate: 'to be set on approval',
+  },
+  seo: {
+    homeTitle: 'Kims Cargo & Logistics | Haulage around Nairobi and beyond',
+    home: 'Building materials, timber, hardware, farm produce and general cargo, around Nairobi and out to Mombasa, Nakuru and Eldoret. Request a quote.',
+    services:
+      'Construction, timber, farm produce, closed-box and contract haulage, and which of our two lorries usually does the job.',
+    fleet: 'An Isuzu FRR 33 dropside with canopy and a Mitsubishi Fuso FH with an enclosed box body.',
+    routes:
+      'Around Nairobi, Kajiado, Machakos and along Thika Road, and out to Mombasa, Nakuru and Eldoret. Other places are possible; ask us.',
+    about: 'A haulage company with two lorries, working around Nairobi and beyond.',
+    contact: 'Call or WhatsApp 0745 822 788 or 0783 330 889, or email us. Monday to Saturday, 6 am to 7 pm.',
+    quote:
+      "Send the pickup, drop-off, load and the day you'd prefer. Your chosen day is a request, not a booking; we'll call to confirm.",
+    privacy: 'What happens to the details you send Kims Cargo & Logistics with a quote request.',
   },
   notFound: {
     title: "We can't find that page",

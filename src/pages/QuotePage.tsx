@@ -1,5 +1,6 @@
+import { usePageMeta } from '../seo/usePageMeta'
 import { type ChangeEvent, type FormEvent, type ReactNode, useId, useRef, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import {
   CARGO_TYPES,
   dateRange,
@@ -12,13 +13,12 @@ import {
   TIME_WINDOWS,
   validateQuote,
 } from '../../supabase/functions/_shared/quoteRules.ts'
-import { usePageTitle } from '../components/layout/Layout'
 import { PageHead } from '../components/layout/PageHead'
 import { Turnstile, type TurnstileHandle } from '../components/quote/Turnstile'
 import { ButtonLink } from '../components/ui/Button'
 import { GlassSheet } from '../components/ui/GlassSheet'
 import { site } from '../content/site'
-import { contentLang, type MessageKey, useLocale, useT } from '../i18n/locale'
+import { contentLang, localePath, type MessageKey, useLocale, useT } from '../i18n/locale'
 import { telHref, waHref } from '../lib/links'
 import { submitQuote, type SubmitResult } from '../lib/quoteApi'
 
@@ -113,7 +113,7 @@ function useInitialValues(): Values {
 export function QuotePage() {
   const t = useT()
   const locale = useLocale()
-  usePageTitle(t('quote.title'))
+  usePageMeta('quote')
 
   const initial = useInitialValues()
   const [values, setValues] = useState<Values>(initial)
@@ -448,7 +448,12 @@ export function QuotePage() {
                 >
                   {status.kind === 'sending' ? t('quote.sending') : t('quote.submit')}
                 </button>
-                <p className="text-[14px] leading-normal text-muted">{t('quote.privacy')}</p>
+                <p className="text-[14px] leading-normal text-muted">
+                  {t('quote.privacy')}{' '}
+                  <Link to={localePath(locale, '/privacy')} className="focus-light font-semibold text-carbon">
+                    {t('quote.privacyLink')}
+                  </Link>
+                </p>
               </div>
             </form>
           )}

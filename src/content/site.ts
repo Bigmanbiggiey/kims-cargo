@@ -42,6 +42,9 @@ export const site = {
     ['Nairobi', 'Mombasa'],
   ] as readonly string[][],
   areaGroups,
+  /** Set to true (and privacyUpdated to the date) once the founder/client approve the privacy notice wording. */
+  privacyApproved: false as boolean,
+  privacyUpdated: null as string | null,
   pending: {
     payload: null,
     bedSize: null,

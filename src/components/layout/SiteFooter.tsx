@@ -48,9 +48,9 @@ export function SiteFooter() {
         <span>
           © {YEAR} {t('footer.copyright')}
         </span>
-        <a href="#privacy" className="focus-dark inline-flex min-h-11 items-center text-muted-dark">
+        <Link to={localePath(locale, '/privacy')} className="focus-dark inline-flex min-h-11 items-center text-muted-dark">
           {t('footer.privacy')}
-        </a>
+        </Link>
       </div>
     </footer>
   )

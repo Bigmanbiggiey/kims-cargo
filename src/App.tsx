@@ -7,6 +7,7 @@ import { ContactPage } from './pages/ContactPage'
 import { FleetPage } from './pages/FleetPage'
 import { HomePage } from './pages/HomePage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { PrivacyPage } from './pages/PrivacyPage'
 import { QuotePage } from './pages/QuotePage'
 import { RoutesPage } from './pages/RoutesPage'
 import { ServicesPage } from './pages/ServicesPage'
@@ -47,6 +48,7 @@ export default function App() {
         <Route path="about" element={<AboutPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="quote" element={<QuotePage />} />
+        <Route path="privacy" element={<PrivacyPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

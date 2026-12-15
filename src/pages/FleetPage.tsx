@@ -1,5 +1,5 @@
+import { usePageMeta } from '../seo/usePageMeta'
 import type { ReactNode } from 'react'
-import { usePageTitle } from '../components/layout/Layout'
 import { PageHead } from '../components/layout/PageHead'
 import { Pending } from '../components/ui/Pending'
 import { type FleetItem, site } from '../content/site'
@@ -21,7 +21,7 @@ function Row({ label, children, first = false }: { label: string; children: Reac
 
 export function FleetPage() {
   const t = useT()
-  usePageTitle(t('fleet.title'))
+  usePageMeta('fleet')
 
   return (
     <>

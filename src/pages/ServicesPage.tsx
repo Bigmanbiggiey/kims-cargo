@@ -1,4 +1,4 @@
-import { usePageTitle } from '../components/layout/Layout'
+import { usePageMeta } from '../seo/usePageMeta'
 import { PageHead } from '../components/layout/PageHead'
 import { ButtonLink } from '../components/ui/Button'
 import { localePath, type MessageKey, useLocale, useT } from '../i18n/locale'
@@ -13,7 +13,7 @@ const services = [1, 2, 3, 4, 5].map((n) => ({
 export function ServicesPage() {
   const t = useT()
   const locale = useLocale()
-  usePageTitle(t('services.title'))
+  usePageMeta('services')
 
   return (
     <>
