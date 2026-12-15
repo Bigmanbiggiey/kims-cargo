@@ -80,6 +80,7 @@ These assumptions must not be treated as client-confirmed if not explicitly appr
 | D-36 | **Phase 3 started (26 Oct 2026)** on branch `phase-3-quote` (built on `phase-2-pages`; merge deferred by the founder). Founder accepted the proposed fields: **required:** name, phone, pickup, drop-off, type of load, preferred day, time window; **optional:** email, what the load is, weight, size or item count, notes. | In scope. |
 | D-37 | **Name and logo corrected (26 Oct 2026, founder):** the logo reads **"KIMS CARGO & LOGISTICS"** (no apostrophes), replacing the "KIM'S & CARGO'S LOGISTICS" edit in D-35. The website text uses **"Kims Cargo & Logistics"** throughout: the header, page titles, footer, About "Name", logo alt text, the WhatsApp greeting and the enquiry email sender name. | The **registered legal name** (for example whether it ends in "Company") is still to be confirmed before launch. CLAUDE.md, the project brief and the README were updated to the new name on 26 Oct 2026; the Phase 0 prompt and D-35 keep the old name as historical record. The enquiry email address `kimsandcargos1@gmail.com` is unchanged. |
 | D-38 | **Gate 3 approved by the founder (13 Dec 2026).** Phase 3 (quote form, preferred date/time calendar, `submit-quote` Edge Function, `quote_requests` table) accepted on the evidence in `docs/evidence/phase-3-checks.md`, including implementation calls C-1 to C-11. Merged to `main` via branch `phase-3-merge`. Commits and pull requests from now on carry the founder as sole author (no AI co-author or generated-by lines). | Items listed as not verified in the Phase 3 evidence (real Gmail delivery, production Turnstile keys, production IP header, Swahili text, privacy notice) still have to be closed before launch (Phase 4). |
+| D-39 | **Phase 4 started (15 Dec 2026, founder):** the client-independent part only, on branch `phase-4-hardening`. That covers prerendering, SEO and social metadata, the draft privacy notice, image and font optimisation, and the operations runbook. Deployment, credentials and client content wait for the founder and client. | Evidence: `docs/evidence/phase-4-checks.md`. Keep-alive (D-22) needs a founder choice first. |
 
 ### Phase 3 implementation calls (made by Claude Code; for founder review at Gate 3)
 
@@ -97,13 +98,26 @@ These assumptions must not be treated as client-confirmed if not explicitly appr
 | C-10 | Visitor IP read from `cf-connecting-ip`, then `x-real-ip`, then `x-forwarded-for`. Only a salted SHA-256 hash is stored. | A spoofed X-Forwarded-For could get round the limit otherwise. **Which header Supabase sets in production must be re-checked on deploy.** |
 | C-11 | Library versions pinned: `@supabase/supabase-js@2.117.3`, `nodemailer@10.0.16` (Deno `npm:` imports, no new website dependencies). | Both releases were more than two weeks old. |
 
+### Phase 4 implementation calls (made by Claude Code; for founder review)
+
+| ID | Call | Why / risk |
+|---|---|---|
+| P4-1 | Prerender at build time with React's `renderToString` and a Vite SSR build (`src/entry-server.tsx`, `scripts/prerender.mjs`). No new dependencies. In the browser the app renders fresh over the prerendered HTML instead of hydrating. | Delivers D-13. Not hydrating avoids mismatches from date-dependent parts (quote calendar, footer year); the cost is a slightly longer start-up, with no visible change. |
+| P4-2 | Indexing is off unless the build sets `SITE_INDEXABLE=true` and `SITE_URL`. Every other build, including Vercel previews, is `noindex` with `robots.txt` blocking all. | Preview and pre-launch sites never reach search results. The launch build needs both variables set in Vercel's Production environment. |
+| P4-3 | Page titles: "<page> \| Kims Cargo & Logistics"; home: "Kims Cargo & Logistics \| Haulage around Nairobi and beyond". Descriptions reuse approved page copy (`seo.*` in `src/i18n/en.ts`). | Needs the founder's OK on wording. |
+| P4-4 | Swahili pages stay `noindex`, with their canonical pointing at English, until `sw.ts` has translations; then hreflang and indexing switch on automatically. | Avoids duplicate English content under `/sw` in search results. |
+| P4-5 | Draft privacy notice at `/:lang/privacy`, marked as a draft on the page until `site.privacyApproved` is set. | Open issue 5. Wording needs founder/client approval and ideally legal review. |
+| P4-6 | Favicon, touch icon and social card generated from the approved logo PNGs with a PowerShell script (`scripts/make-brand-images.ps1`, System.Drawing). | No image library added. Regenerate when a vector logo arrives. |
+| P4-7 | Latin-only font subsets; Libre Franklin 500/900 dropped (unused). | CSS 41.4 → 28.0 kB. Characters outside Latin-1 would fall back to a system font; English and Swahili don't need them. |
+| P4-8 | `vercel.json`: `cleanUrls`, `/` → `/en` redirect (temporary), catch-all rewrite kept for the app shell. Unknown addresses still return 200 (soft 404). | Vercel behaviour still has to be checked on the first deployment. |
+
 ## Issues still open
 
 1. **Payload figure is inconsistent.** "8–10 tons payload" cannot fit within an 11,000 kg gross vehicle weight, because the empty lorry's own weight is part of the GVW. The client must correct this before it is published.
 2. **Branding/logo.** Q6 says TECHBIGGIEY should create the branding, but `REQUIREMENTS.md` §3 excludes logo/brand identity work. Either a change approval (cost/time impact) or a lightweight in-scope design direction (colour palette, typography, text-based wordmark) is needed.
 3. Gmail App Password for `kimsandcargos1@gmail.com` (needs 2-Step Verification on that account) — needed before Phase 3 email testing.
 4. Domain — ask before launch (Q2).
-5. **Privacy notice.** The quote form says requests are kept until the customer asks for deletion (D-17), but the footer "Privacy notice" link has no page yet. Wording needs founder/client approval before launch.
+5. **Privacy notice.** The quote form says requests are kept until the customer asks for deletion (D-17). A **draft** notice now exists at `/en/privacy` (P4-5, 15 Dec 2026). Its wording needs founder/client approval before launch; see `docs/evidence/phase-4-checks.md` for the points to check.
 6. **Production Turnstile keys and the Cloudflare account** (D-20/D-25) are needed before deploy. Local testing used Cloudflare's always-pass test keys.
 
 Resolved 26 Oct 2026: WhatsApp/call numbers (D-26), sending Gmail (D-16), account ownership (D-25), calendar rules (D-31), analytics (D-32). **Phase 1 approved by the founder on 26 Oct 2026.**

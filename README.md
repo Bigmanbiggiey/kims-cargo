@@ -56,7 +56,7 @@ npm run supabase -- functions serve --env-file supabase/functions/.env
 | `npm run lint` | oxlint |
 | `npm run typecheck` | TypeScript project build check |
 | `npm run test` | Vitest (jsdom + Testing Library) |
-| `npm run build` | Typecheck + production build to `dist/` |
+| `npm run build` | Typecheck + production build to `dist/`, then prerender every page (`scripts/prerender.mjs`) |
 | `npm run check` | All of the above, in order — run before every commit |
 | `npm run e2e:quote` | End-to-end checks of `submit-quote` against the local Supabase stack |
 
@@ -76,10 +76,10 @@ npm run supabase -- functions serve --env-file supabase/functions/.env
 
 **Vercel (founder-owned, Hobby plan — see accepted risk D-15):**
 1. Import the git repository; framework preset **Vite**, build `npm run build`, output `dist`.
-2. Set `VITE_SUPABASE_URL` and `VITE_TURNSTILE_SITE_KEY` for Production and Preview. (`VITE_SUPABASE_ANON_KEY` is not used by the quote form: `submit-quote` has `verify_jwt = false`.)
+2. Set `VITE_SUPABASE_URL` and `VITE_TURNSTILE_SITE_KEY` for Production and Preview. For **Production only**, at launch: `SITE_URL=https://<domain>` and `SITE_INDEXABLE=true`. Without both, every page is `noindex` and `robots.txt` blocks crawling (P4-2). (`VITE_SUPABASE_ANON_KEY` is not used by the quote form: `submit-quote` has `verify_jwt = false`.)
 3. Enable Web Analytics.
 
-**Free-plan operations (D-22, D-23):** a daily keep-alive stops the free Supabase project from pausing, and the owner should export enquiries to CSV periodically as a backup. Both are set up and documented in later phases.
+**Free-plan operations (D-22, D-23):** see [`docs/OPERATIONS.md`](docs/OPERATIONS.md) for the monthly CSV backup and deleting a customer's details on request. The keep-alive that stops the free Supabase project from pausing still needs a founder decision (`docs/evidence/phase-4-checks.md`).
 
 ## Pages
 
@@ -94,6 +94,7 @@ All routes are prefixed with a language code (`/en` or `/sw`). Unknown prefixes 
 | `/:lang/about` | About — company story, commitments, company details |
 | `/:lang/contact` | Contact — call, WhatsApp, email, yard address |
 | `/:lang/quote` | Quote — enquiry form with preferred day (tomorrow to +90 days) and time window; a request, not a booking |
+| `/:lang/privacy` | Privacy notice — **draft**, awaiting approval |
 | `*` | 404 — "We can't find that page" |
 
 Swahili pages currently show English fallback text until translations are supplied (D-29).
@@ -106,6 +107,6 @@ Swahili pages currently show English fallback text until translations are suppli
 | 1 — Scaffold | Done |
 | 2 — Design system and pages | **Done** — 90 tests passing, 0 a11y violations, merged to `main` |
 | 3 — Quote form and calendar | **Done** — Gate 3 approved 13 Dec 2026 (D-38); 150 tests passing, 12/12 local end-to-end checks; real Gmail delivery and production Turnstile still to verify before launch |
-| 4 — SEO, deploy, handover | Pending |
+| 4 — SEO, deploy, handover | **In progress**: client-independent part on `phase-4-hardening` (prerendering, SEO, draft privacy notice); 171 tests passing. Deployment and client items pending |
 
-See `docs/ROADMAP_AND_GATES.md` for gate criteria, and `docs/evidence/phase-2-checks.md` and `docs/evidence/phase-3-checks.md` for test evidence.
+See `docs/ROADMAP_AND_GATES.md` for gate criteria, and `docs/evidence/phase-2-checks.md` `docs/evidence/phase-3-checks.md` and `docs/evidence/phase-4-checks.md` for test evidence.
